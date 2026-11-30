@@ -6,8 +6,8 @@ const revealObserver = new IntersectionObserver((entries) => {
     }
   });
 }, {
-  threshold: 0.1,
-  rootMargin: "0px 0px -80px 0px"
+  threshold: 0.05,
+  rootMargin: "0px 0px -40px 0px"
 });
 
 document.querySelectorAll('.reveal, .fade-in').forEach(el => revealObserver.observe(el));
@@ -95,4 +95,128 @@ menuToggle?.addEventListener('click', () => {
 // Fechar menu ao clicar em link (mobile)
 document.querySelectorAll('.nav-link').forEach(link => {
   link.addEventListener('click', () => navMenu.classList.remove('open'));
+});
+
+
+// ─── ÍCONES NAS TAGS DOS PROJETOS ─────────────────────────────────────────────
+const DEV = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/';
+const TAG_ICONS = {
+  'HTML': 'html5/html5-original', 'CSS': 'css3/css3-original', 'JavaScript': 'javascript/javascript-original',
+  'React': 'react/react-original', 'Firebase': 'firebase/firebase-original', 'Node.js': 'nodejs/nodejs-original'
+};
+document.querySelectorAll('.card .tags li').forEach(li => {
+  const icon = TAG_ICONS[li.textContent.trim()];
+  if (!icon) return;
+  const img = new Image();
+  img.src = `${DEV}${icon}.svg`;
+  img.alt = '';
+  img.loading = 'lazy';
+  li.prepend(img);
+});
+
+// ─── CASE: carrega o vídeo só ao clicar ───────────────────────────────────────
+document.querySelectorAll('.case-play').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
+    iframe.title = 'Case Ana Luiza Fernandes';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    btn.replaceChildren(iframe);
+  }, { once: true });
+});
+
+// ─── DEPOIMENTOS: se a imagem não carregar, o card continua com o texto ───────
+document.querySelectorAll('.depoimento-card img').forEach(img => {
+  img.addEventListener('error', () => img.remove());
+});
+
+// ─── ORÇAMENTO: pop-up com briefing que abre o WhatsApp ───────────────────────
+const WHATS = '554691183094';
+const TIPOS = {
+  site: ['Site ou landing page', ['Formulário de contato', 'Botão de WhatsApp', 'Galeria ou portfólio', 'Blog', 'Mais de um idioma', 'SEO (aparecer no Google)']],
+  ecommerce: ['E-commerce', ['Catálogo de produtos', 'Pagamento online', 'Cálculo de frete', 'Controle de estoque', 'Painel administrativo', 'Cupons de desconto']],
+  sistema: ['Sistema web', ['Login de usuários', 'Dashboard e relatórios', 'Painel administrativo', 'Agendamentos', 'Cadastro de clientes', 'Integração com outro sistema']],
+  automacao: ['Automação e chatbot', ['Chatbot no WhatsApp', 'Respostas automáticas', 'Integração com planilhas', 'Envio de e-mails', 'Relatórios automáticos']],
+  jogo: ['Jogo web', ['Quiz ou perguntas', 'Ranking', 'Pontuação e conquistas', 'Login de jogadores']],
+  outro: ['Outro tipo de projeto', []]
+};
+
+const orcModal = document.getElementById('orcModal');
+const orcForm = document.getElementById('orcForm');
+let orcFoco = null;
+
+function orcExtras(tipo) {
+  const fs = document.getElementById('orcExtras');
+  const lista = (TIPOS[tipo] || [, []])[1];
+  fs.hidden = lista.length === 0;
+  fs.querySelector('.orc-checks').innerHTML = lista.map(f =>
+    `<label class="orc-check"><input type="checkbox" name="extra" value="${f}"><span>${f}</span></label>`).join('');
+}
+
+function abrirOrcamento(tipo = '') {
+  if (!orcModal) return;
+  orcFoco = document.activeElement;
+  orcForm.reset();
+  document.getElementById('orcErro').hidden = true;
+  const radio = orcForm.querySelector(`input[name="tipo"][value="${tipo}"]`);
+  if (radio) radio.checked = true;
+  orcExtras(radio ? tipo : '');
+  orcModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => (radio ? orcForm.nome : orcForm.querySelector('input[name="tipo"]')).focus(), 50);
+}
+
+function fecharOrcamento() {
+  orcModal.hidden = true;
+  document.body.style.overflow = '';
+  orcFoco?.focus?.();
+}
+
+document.addEventListener('click', e => {
+  const gatilho = e.target.closest('[data-orcamento]');
+  if (gatilho) { e.preventDefault(); abrirOrcamento(gatilho.dataset.orcamento); return; }
+  if (e.target.closest('[data-orc-close]') || e.target === orcModal) fecharOrcamento();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && orcModal && !orcModal.hidden) fecharOrcamento();
+});
+
+orcForm?.addEventListener('change', e => {
+  if (e.target.name === 'tipo') orcExtras(e.target.value);
+});
+
+orcForm?.telefone.addEventListener('input', e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length > 10 ? 7 : 6)}-${d.slice(d.length > 10 ? 7 : 6)}`
+    : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+});
+
+orcForm?.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = orcForm;
+  const tipo = f.querySelector('input[name="tipo"]:checked')?.value;
+  const nome = f.nome.value.trim();
+  const tel = f.telefone.value.trim();
+  const erro = document.getElementById('orcErro');
+  const falha = !tipo ? 'Escolha o tipo de projeto.'
+    : !nome ? 'Informe seu nome.'
+    : tel.replace(/\D/g, '').length < 10 ? 'Informe um WhatsApp com DDD.'
+    : !f.ideia.value.trim() ? 'Conte um pouco da sua ideia.'
+    : '';
+  erro.hidden = !falha;
+  erro.textContent = falha;
+  if (falha) return;
+
+  const extras = [...f.querySelectorAll('input[name="extra"]:checked')].map(i => i.value).join(', ');
+  const linhas = [
+    ['Projeto', TIPOS[tipo][0]], ['Nome', nome], ['WhatsApp', tel], ['E-mail', f.email.value.trim()],
+    ['Ideia', f.ideia.value.trim()], ['Funcionalidades', extras], ['Prazo', f.prazo.value],
+    ['Investimento', f.orcamento.value], ['Identidade visual', f.identidade.value], ['Referência', f.referencia.value.trim()]
+  ].filter(([, v]) => v).map(([k, v]) => `*${k}:* ${v}`);
+
+  const msg = `Olá! Quero um orçamento.\n\n${linhas.join('\n')}`;
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`, '_blank');
+  fecharOrcamento();
 });
