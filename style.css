@@ -2060,3 +2060,25 @@ html:not(.js) .nivel i.on::after { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .nivel i.on::after { transform: none !important; transition: none !important; animation: none !important; }
 }
+
+
+/* ─── AJUSTES 7: serviços em 3 colunas + suporte técnico como faixa ─────────── */
+.cards-container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.servico-destaque {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 24px;
+  align-items: center;
+}
+.servico-destaque .ico { grid-row: 1 / 4; margin: 0; }
+.servico-destaque h3, .servico-destaque p, .servico-destaque .tags { grid-column: 2; }
+.servico-destaque p { margin-bottom: 12px; }
+.servico-destaque .servico-actions { grid-column: 3; grid-row: 1 / 4; margin: 0; }
+@media (max-width: 900px) { .cards-container { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .cards-container { grid-template-columns: 1fr; }
+  .servico-destaque { display: flex; flex-direction: column; align-items: flex-start; }
+  .servico-destaque .ico { margin-bottom: 14px; }
+  .servico-destaque .servico-actions { margin-top: 16px; }
+}

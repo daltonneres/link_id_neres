@@ -139,6 +139,7 @@ const TIPOS = {
   sistema: ['Sistema web', ['Login de usuários', 'Dashboard e relatórios', 'Painel administrativo', 'Agendamentos', 'Cadastro de clientes', 'Integração com outro sistema']],
   automacao: ['Automação e chatbot', ['Chatbot no WhatsApp', 'Respostas automáticas', 'Integração com planilhas', 'Envio de e-mails', 'Relatórios automáticos']],
   jogo: ['Jogo web', ['Quiz ou perguntas', 'Ranking', 'Pontuação e conquistas', 'Login de jogadores']],
+  dominio: ['Domínio e publicação', ['Registrar um domínio novo', 'Apontar um domínio que já tenho (DNS)', 'Certificado HTTPS (cadeado)', 'E-mail profissional (@meudominio)', 'Publicar site feito com IA ou outra ferramenta', 'Migrar de hospedagem', 'Redirecionamentos (www, endereço antigo)']],
   outro: ['Outro tipo de projeto', []]
 };
 
