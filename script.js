@@ -1,3 +1,6 @@
+// Tradução (i18n.js); sem ela, o texto fica em português.
+const tr = window.t || (texto => texto);
+
 // ─── SCROLL REVEAL (único, usando IntersectionObserver) ───────────────────────
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -102,7 +105,12 @@ document.querySelectorAll('.nav-link').forEach(link => {
 const DEV = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/';
 const TAG_ICONS = {
   'HTML': 'html5/html5-original', 'CSS': 'css3/css3-original', 'JavaScript': 'javascript/javascript-original',
-  'React': 'react/react-original', 'Firebase': 'firebase/firebase-original', 'Node.js': 'nodejs/nodejs-original'
+  'React': 'react/react-original', 'Firebase': 'firebase/firebase-original', 'Node.js': 'nodejs/nodejs-original',
+  'Java': 'java/java-original', 'Spring Boot': 'spring/spring-original', 'PostgreSQL': 'postgresql/postgresql-original',
+  'Docker': 'docker/docker-original', 'Python': 'python/python-original', 'FastAPI': 'fastapi/fastapi-original',
+  'Pandas': 'pandas/pandas-original', 'scikit-learn': 'scikitlearn/scikitlearn-original', 'Next.js': 'nextjs/nextjs-original',
+  'TypeScript': 'typescript/typescript-original', 'C#': 'csharp/csharp-original', '.NET': 'dotnetcore/dotnetcore-original',
+  'React Native': 'react/react-original'
 };
 document.querySelectorAll('.card .tags li').forEach(li => {
   const icon = TAG_ICONS[li.textContent.trim()];
@@ -111,7 +119,15 @@ document.querySelectorAll('.card .tags li').forEach(li => {
   img.src = `${DEV}${icon}.svg`;
   img.alt = '';
   img.loading = 'lazy';
+  if (icon.startsWith('nextjs') || icon.startsWith('pandas')) img.className = 'inv'; // ícones escuros
   li.prepend(img);
+});
+
+// ─── MAPA: passar o mouse no estado destaca o nome na lista, e vice-versa ──────
+document.querySelectorAll('.mapa .atendido, .mapa-lista li').forEach(el => {
+  const par = document.querySelectorAll(`.mapa [data-uf="${el.dataset.uf}"]`);
+  el.addEventListener('pointerenter', () => par.forEach(p => p.classList.add('foco')));
+  el.addEventListener('pointerleave', () => par.forEach(p => p.classList.remove('foco')));
 });
 
 // ─── CASE: carrega o vídeo só ao clicar ───────────────────────────────────────
@@ -152,7 +168,7 @@ function orcExtras(tipo) {
   const lista = (TIPOS[tipo] || [, []])[1];
   fs.hidden = lista.length === 0;
   fs.querySelector('.orc-checks').innerHTML = lista.map(f =>
-    `<label class="orc-check"><input type="checkbox" name="extra" value="${f}"><span>${f}</span></label>`).join('');
+    `<label class="orc-check"><input type="checkbox" name="extra" value="${f}"><span>${tr(f)}</span></label>`).join('');
 }
 
 function abrirOrcamento(tipo = '') {
@@ -189,6 +205,11 @@ orcForm?.addEventListener('change', e => {
 });
 
 orcForm?.telefone.addEventListener('input', e => {
+  // número de fora do Brasil: começa com + e fica sem a máscara
+  if (e.target.value.trim().startsWith('+')) {
+    e.target.value = '+' + e.target.value.replace(/[^\d ]/g, '').trimStart().slice(0, 20);
+    return;
+  }
   const d = e.target.value.replace(/\D/g, '').slice(0, 11);
   e.target.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length > 10 ? 7 : 6)}-${d.slice(d.length > 10 ? 7 : 6)}`
     : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
@@ -203,21 +224,21 @@ orcForm?.addEventListener('submit', e => {
   const erro = document.getElementById('orcErro');
   const falha = !tipo ? 'Escolha o tipo de projeto.'
     : !nome ? 'Informe seu nome.'
-    : tel.replace(/\D/g, '').length < 10 ? 'Informe um WhatsApp com DDD.'
+    : tel.replace(/\D/g, '').length < (tel.startsWith('+') ? 8 : 10) ? 'Informe um WhatsApp com DDD.'
     : !f.ideia.value.trim() ? 'Conte um pouco da sua ideia.'
     : '';
   erro.hidden = !falha;
-  erro.textContent = falha;
+  erro.textContent = tr(falha);
   if (falha) return;
 
-  const extras = [...f.querySelectorAll('input[name="extra"]:checked')].map(i => i.value).join(', ');
+  const extras = [...f.querySelectorAll('input[name="extra"]:checked')].map(i => tr(i.value)).join(', ');
   const linhas = [
-    ['Projeto', TIPOS[tipo][0]], ['Nome', nome], ['WhatsApp', tel], ['E-mail', f.email.value.trim()],
+    ['Projeto', tr(TIPOS[tipo][0])], ['Nome', nome], ['WhatsApp', tel], ['E-mail', f.email.value.trim()],
     ['Ideia', f.ideia.value.trim()], ['Funcionalidades', extras], ['Prazo', f.prazo.value],
     ['Investimento', f.orcamento.value], ['Identidade visual', f.identidade.value], ['Referência', f.referencia.value.trim()]
-  ].filter(([, v]) => v).map(([k, v]) => `*${k}:* ${v}`);
+  ].filter(([, v]) => v).map(([k, v]) => `*${tr(k)}:* ${v}`);
 
-  const msg = `Olá! Quero um orçamento.\n\n${linhas.join('\n')}`;
+  const msg = `${tr('Olá! Quero um orçamento.')}\n\n${linhas.join('\n')}`;
   window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`, '_blank');
   fecharOrcamento();
 });

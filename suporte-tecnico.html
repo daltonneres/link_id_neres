@@ -129,13 +129,57 @@
   </section>
 
   <!-- ─── CTA / CONTATO ─────────────────────────────────────────────────────── -->
-  <footer class="footer reveal" id="contato">
+  <section class="footer reveal" id="contato">
     <h2>Precisa de ajuda agora?</h2>
     <p class="subtitle">Descreva o problema e receba um retorno rápido no WhatsApp.</p>
 
     <div class="social">
       <a href="https://wa.me/554691183094" target="_blank" rel="noopener" class="main">Chamar no WhatsApp</a>
       <a href="index.html" rel="noopener">← Voltar ao portfólio</a>
+    </div>
+  </section>
+
+  <!-- ─── RODAPÉ INSTITUCIONAL ──────────────────────────────────────────────────── -->
+  <footer class="rodape">
+    <div class="rodape-grid">
+      <div class="rodape-marca">
+        <img src="logo.svg" alt="Dalton Neres Developer" width="208" height="40" loading="lazy">
+        <p>Desenvolvimento de sites, sistemas web e automações, com atendimento em todo o Brasil.</p>
+        <p>Dois Vizinhos, PR</p>
+      </div>
+
+      <nav aria-label="Navegação">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="index.html#sobre">Sobre</a></li>
+          <li><a href="index.html#servicos">Serviços</a></li>
+          <li><a href="index.html#projetos">Projetos</a></li>
+          <li><a href="index.html#mapa">Onde já atendi</a></li>
+          <li><a href="index.html#depoimentos">Depoimentos</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="https://wa.me/554691183094" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:dev.neresdalton@gmail.com">E-mail</a></li>
+          <li><a href="https://www.linkedin.com/in/dalton-jos%C3%A9-neres" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/daltonneres" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.instagram.com/dalton_neres" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+
+      <nav aria-label="Institucional e legal">
+        <h3>Institucional e legal</h3>
+        <ul>
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos.html">Termos de Uso</a></li>
+          <li><a href="privacidade.html#cookies">Cookies e armazenamento</a></li>
+          <li><a href="suporte-tecnico.html">Suporte Técnico</a></li>
+          <li><a href="suporte-tecnico.html#faq">Dúvidas Frequentes</a></li>
+        </ul>
+      </nav>
     </div>
 
     <p class="copy">© 2026 Dalton Neres — Todos os direitos reservados</p>
@@ -153,12 +197,14 @@
       <textarea id="descricao" placeholder="Descreva o problema"></textarea>
 
       <button onclick="enviarWhatsApp()">Enviar no WhatsApp</button>
+      <p class="orc-nota">Seus dados são usados só para responder ao seu contato. <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a></p>
     </div>
   </div>
 
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao início" title="Voltar ao início">↑</button>
 
   <script src="bg-fx.js"></script>
+  <script src="i18n.js"></script>
   <script src="suporte-script.js"></script>
 
 </body>
