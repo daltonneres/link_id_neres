@@ -1,3 +1,6 @@
+// Tradução (i18n.js); sem ela, o texto fica em português.
+const tr = window.t || (texto => texto);
+
 // ─── SCROLL REVEAL (IntersectionObserver) ─────────────────────────────────────
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -65,7 +68,7 @@ function abrirModal(servico) {
     android: "Desbloqueio Android"
   };
 
-  document.getElementById("tituloServico").innerText = titulos[servico] || servico;
+  document.getElementById("tituloServico").innerText = tr(titulos[servico] || servico);
   const modal = document.getElementById("modalServico");
   modal.style.display = "flex";
   document.body.style.overflow = "hidden";
@@ -98,11 +101,11 @@ function enviarWhatsApp() {
   const descricao = document.getElementById("descricao").value.trim();
 
   if (!nome || !descricao) {
-    alert("Por favor, preencha ao menos seu nome e a descrição do problema.");
+    alert(tr("Por favor, preencha ao menos seu nome e a descrição do problema."));
     return;
   }
 
-  const msg = `Olá, me chamo ${nome}.\nServiço: ${servicoSelecionado}\nModelo: ${modelo || "Não informado"}\nProblema: ${descricao}`;
+  const msg = `${tr("Olá, me chamo")} ${nome}.\n${tr("Serviço")}: ${servicoSelecionado}\n${tr("Modelo")}: ${modelo || tr("Não informado")}\n${tr("Problema")}: ${descricao}`;
   const url = `https://wa.me/554691183094?text=${encodeURIComponent(msg)}`;
   window.open(url, "_blank");
 }
